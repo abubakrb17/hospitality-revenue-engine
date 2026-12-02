@@ -96,30 +96,14 @@ LLMCallable = Callable[[str, str, str], tuple[str, int, int]]
 def _default_gemini_sql_call(
     system_prompt: str, user_prompt: str, model_id: str
 ) -> tuple[str, int, int]:
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError(
-            "GEMINI_API_KEY is missing. Add GEMINI_API_KEY=... to ~/projects/hospitality-revenue-engine/.env"
-        )
-    client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model=model_id,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=0.0,
-            response_mime_type="application/json",
-            response_schema=_GeminiSQLPlanWireSchema,
-        ),
+    from rev_intel.llm_client import call_gemini_structured
+
+    return call_gemini_structured(
+        system_prompt=system_prompt,
+        user_prompt=user_prompt,
+        model_id=model_id,
+        response_schema=_GeminiSQLPlanWireSchema,
     )
-    raw_text = (response.text or "").strip()
-    if not raw_text:
-        raise ValueError("NL2SQL model returned an empty response.")
-    usage = getattr(response, "usage_metadata", None)
-    in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
-    out_tok = int(getattr(usage, "candidates_token_count", 0) or 0)
-    return raw_text, in_tok, out_tok
 
 
 def _estimate_cost(in_tok: int, out_tok: int) -> float:
