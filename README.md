@@ -8,7 +8,7 @@ A production-style neuro-symbolic decision engine for multi-property hospitality
 
 ## 75-Second Walkthrough
 
-<!-- Drag and drop your recorded .mp4 directly into the GitHub README editor (or a GitHub Issue) to generate a native embedded video URL, then replace this comment with that URL. -->
+https://github.com/user-attachments/assets/cbb38687-017a-4f70-abb5-18066b1ebfc2
 
 ---
 
