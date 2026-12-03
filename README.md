@@ -1,6 +1,14 @@
 # Neuro-Symbolic Hospitality Revenue & OTA Leak Intelligence Engine
 
+[![Offline CI](https://github.com/abubakrb17/hospitality-revenue-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/abubakrb17/hospitality-revenue-engine/actions/workflows/ci.yml)
+
 A production-style neuro-symbolic decision engine for multi-property hospitality revenue management. **SQL and deterministic Python own 100% of financial accounting, security enforcement, and margin guardrails**, while **`gemini-3.5-flash-lite`** handles structured NL2SQL planning and board-ready executive synthesis.
+
+---
+
+## 75-Second Walkthrough
+
+<!-- Drag and drop your recorded .mp4 directly into the GitHub README editor (or a GitHub Issue) to generate a native embedded video URL, then replace this comment with that URL. -->
 
 ---
 
